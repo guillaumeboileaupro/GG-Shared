@@ -1,0 +1,18 @@
+export type ErrorCode =
+  | "UNAUTHORIZED"
+  | "FORBIDDEN"
+  | "NOT_FOUND"
+  | "VALIDATION_ERROR"
+  | "CONFLICT"
+  | "EXPIRED"
+  | "RATE_LIMITED";
+
+export const ERROR_CODES = {
+  UNAUTHORIZED: "UNAUTHORIZED",
+  FORBIDDEN: "FORBIDDEN",
+  NOT_FOUND: "NOT_FOUND",
+  VALIDATION_ERROR: "VALIDATION_ERROR",
+  CONFLICT: "CONFLICT",
+  EXPIRED: "EXPIRED",
+  RATE_LIMITED: "RATE_LIMITED"
+} as const satisfies Record<ErrorCode, ErrorCode>;
