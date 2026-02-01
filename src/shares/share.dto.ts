@@ -1,36 +1,78 @@
-export type ShareTargetType = "file" | "album" | "cv";
+export type ShareTargetType = "asset" | "album" | "note" | "note_page" | "cv" | "calendar_event";
+export type ShareVisibility = "link" | "private";
+export type ShareState = "active" | "expired" | "revoked";
 
 export interface CreateShareRequestDto {
   targetType: ShareTargetType;
   targetId: string;
-  isPublic: boolean;
   expiresAt?: string;
-  password?: string;
+  visibility?: ShareVisibility;
+  allowDownload?: boolean;
+  allowPreview?: boolean;
+}
+
+export interface PatchShareRequestDto {
+  expiresAt?: string | null;
+  visibility?: ShareVisibility;
+  allowDownload?: boolean;
+  allowPreview?: boolean;
 }
 
 export interface ShareLinkDto {
   id: string;
-  ownerId: string;
+  ownerUserId: string;
   token: string;
   targetType: ShareTargetType;
   targetId: string;
-  isPublic: boolean;
+  visibility: ShareVisibility;
+  allowDownload: boolean;
+  allowPreview: boolean;
+  publicUrl: string;
+  targetTitle?: string;
   expiresAt?: string;
+  revokedAt?: string;
   createdAt?: string;
   updatedAt?: string;
 }
 
-export interface ResolveShareResponseDto {
-  type: ShareTargetType;
-  file?: import("../drive/file.dto").FileItemDto;
-  album?: import("../albums/album.dto").AlbumDto;
-  items?: import("../drive/file.dto").FileItemDto[];
-  cv?: import("../cv/cv.dto").CvDto;
+export interface ShareListResponseDto {
+  items: ShareLinkDto[];
+  page: number;
+  pageSize: number;
+  total: number;
 }
 
-export interface ShareStatsDto {
-  token: string;
-  views: number;
-  downloads: number;
-  lastAccessAt?: string;
+export interface ShareAssetPayloadDto {
+  assetId: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  previewUrl?: string;
+  downloadUrl?: string;
+}
+
+export interface ShareAlbumPayloadDto {
+  title: string;
+  items: { assetId: string; previewUrl?: string }[];
+  count: number;
+}
+
+export interface ShareNotePagePayloadDto {
+  title: string;
+  icon?: string | null;
+  blocks: { id: string; type: string; order: number; parentBlockId?: string | null; props: Record<string, unknown> }[];
+}
+
+export interface ResolveShareResponseDto {
+  targetType: ShareTargetType;
+  target?:
+    | ShareAssetPayloadDto
+    | ShareAlbumPayloadDto
+    | ShareNotePagePayloadDto
+    | import("../notes/note.dto").NoteDto
+    | import("../cv/cv.dto").CvDto
+    | import("../calendar/calendar-event.dto").CalendarEventDto;
+  allowDownload: boolean;
+  allowPreview: boolean;
+  expiresAt?: string;
 }

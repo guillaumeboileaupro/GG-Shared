@@ -43,10 +43,16 @@ export type { PhotoDto, CreatePhotoRequestDto, UpdatePhotoRequestDto } from "./p
 
 export type {
   ShareTargetType,
+  ShareVisibility,
+  ShareState,
   CreateShareRequestDto,
+  PatchShareRequestDto,
   ShareLinkDto,
+  ShareListResponseDto,
+  ShareAssetPayloadDto,
+  ShareAlbumPayloadDto,
+  ShareNotePagePayloadDto,
   ResolveShareResponseDto,
-  ShareStatsDto
 } from "./shares/share.dto";
 
 export type { CvDto, CvExperienceDto, CvSkillDto } from "./cv/cv.dto";
@@ -77,3 +83,30 @@ export type {
   NoteContentType,
   NoteVisibility
 } from "./notes/note.dto";
+
+export type {
+  NotePageDto,
+  NotePageState,
+  NotePageSort,
+  CreateNotePageRequestDto,
+  UpdateNotePageRequestDto,
+  NotePageListResponseDto
+} from "./notes/note-page.dto";
+
+export type {
+  NoteBlockDto,
+  NoteBlockType,
+  RichText,
+  CreateNoteBlockRequestDto,
+  UpdateNoteBlockRequestDto,
+  ReorderBlocksRequestDto
+} from "./notes/note-block.dto";
+
+export type { NoteSearchResponseDto } from "./notes/note-search.dto";
+export type { CreateNoteLinkRequestDto } from "./notes/note-link.dto";
+export type {
+  NoteTemplateDto,
+  CreateNoteTemplateRequestDto,
+  CreatePageFromTemplateRequestDto
+} from "./notes/note-template.dto";
+export type { NotePageRevisionDto } from "./notes/note-page-revision.dto";

@@ -6,6 +6,7 @@ export interface UserDto {
   displayName: string;
   role: UserRole;
   avatarUrl?: string;
+  firstName?: string;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -13,4 +14,5 @@ export interface UserDto {
 export interface UpdateProfileRequestDto {
   displayName?: string;
   avatarUrl?: string;
+  firstName?: string;
 }
