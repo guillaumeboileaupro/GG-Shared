@@ -18,8 +18,7 @@
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
     "lint": "tsc -p tsconfig.build.json --noEmit",
-    "format": "echo \"No formatter configured\"",
-    "prepare": "npm run build"
+    "format": "echo \"No formatter configured\""
   },
   "devDependencies": {
     "typescript": "^5.9.3"
