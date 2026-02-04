@@ -71,7 +71,7 @@ export interface ResolveShareResponseDto {
     | ShareNotePagePayloadDto
     | import("../notes/note.dto").NoteDto
     | import("../cv/cv.dto").CvDto
-    | import("../calendar/calendar-event.dto").CalendarEventDto;
+    | import("../calendar/calendar.dto").CalendarEventDto;
   allowDownload: boolean;
   allowPreview: boolean;
   expiresAt?: string;

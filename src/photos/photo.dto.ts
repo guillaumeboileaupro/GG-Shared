@@ -39,8 +39,8 @@ export interface CreatePhotoRequestDto {
 export interface UpdatePhotoRequestDto {
   description?: string;
   locationName?: string;
-  locationLat?: number;
-  locationLng?: number;
+  locationLat?: number | null;
+  locationLng?: number | null;
   locationPlaceId?: string;
   isFavorite?: boolean;
 }
