@@ -86,3 +86,28 @@ export interface MailUploadDto {
   mimeType: string;
   size: number;
 }
+
+export type MailProvider = "gmail" | "imap";
+
+export interface MailAccountDto {
+  id: string;
+  provider: MailProvider;
+  label: string;
+  email: string;
+  isDefault?: boolean;
+}
+
+export interface CreateImapAccountDto {
+  label?: string;
+  email: string;
+  username: string;
+  password: string;
+  imapHost: string;
+  imapPort?: number;
+  imapSecure?: boolean;
+  smtpHost: string;
+  smtpPort?: number;
+  smtpSecure?: boolean;
+  smtpUsername?: string;
+  smtpPassword?: string;
+}

@@ -6,6 +6,8 @@ export interface FileItemDto {
   mimeType: string;
   size: number;
   storageKey: string;
+  volumeId?: string;
+  volumeLabel?: string;
   checksum?: string;
   createdAt?: string;
   updatedAt?: string;

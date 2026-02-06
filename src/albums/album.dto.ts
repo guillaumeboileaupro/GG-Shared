@@ -1,10 +1,36 @@
 export interface AlbumDto {
   id: string;
-  ownerId: string;
-  title: string;
+  name: string;
   description?: string;
-  coverFileId?: string;
-  itemIds: string[];
+  coverImageId?: string | null;
+  photoCount: number;
   createdAt?: string;
-  updatedAt?: string;
+}
+
+export interface AlbumImageDto {
+  id: string;
+  imageId: string;
+  name?: string;
+  mimeType?: string;
+  size?: number;
+}
+
+export interface AlbumDetailDto {
+  album: AlbumDto;
+  images: AlbumImageDto[];
+}
+
+export interface CreateAlbumRequestDto {
+  name: string;
+  description?: string;
+}
+
+export interface UpdateAlbumRequestDto {
+  name?: string;
+  description?: string;
+  coverImageId?: string | null;
+}
+
+export interface AddAlbumImagesRequestDto {
+  imageIds: string[];
 }

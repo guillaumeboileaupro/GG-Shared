@@ -38,21 +38,29 @@ export type {
 } from "./drive/upload.dto";
 export type { DownloadUrlDto } from "./drive/download.dto";
 
-export type { AlbumDto } from "./albums/album.dto";
-export type { PhotoDto, CreatePhotoRequestDto, UpdatePhotoRequestDto } from "./photos/photo.dto";
+export type {
+  AlbumDto,
+  AlbumImageDto,
+  AlbumDetailDto,
+  CreateAlbumRequestDto,
+  UpdateAlbumRequestDto,
+  AddAlbumImagesRequestDto
+} from "./albums/album.dto";
+export type { PhotoDto, CreatePhotoRequestDto, UpdatePhotoRequestDto, PhotoScanResultDto } from "./photos/photo.dto";
 
 export type {
   ShareTargetType,
-  ShareVisibility,
-  ShareState,
   CreateShareRequestDto,
   PatchShareRequestDto,
-  ShareLinkDto,
-  ShareListResponseDto,
-  ShareAssetPayloadDto,
+  ShareDto,
+  ShareListItemDto,
+  ShareFilePayloadDto,
+  ShareFolderPayloadDto,
+  ShareImagePayloadDto,
+  ShareNotePayloadDto,
+  ShareCalendarPayloadDto,
   ShareAlbumPayloadDto,
-  ShareNotePagePayloadDto,
-  ResolveShareResponseDto,
+  ResolveShareResponseDto
 } from "./shares/share.dto";
 
 export type { CvDto, CvExperienceDto, CvSkillDto } from "./cv/cv.dto";
@@ -70,7 +78,21 @@ export type {
   RecurrenceFreq
 } from "./calendar/calendar.dto";
 
-export type { MailHeaderDto, CreateMailHeaderDto } from "./mail/mail.dto";
+export type {
+  MailHeaderDto,
+  CreateMailHeaderDto,
+  GmailLabelDto,
+  GmailAttachmentDto,
+  GmailMessageDto,
+  GmailThreadDto,
+  GmailMessageListItemDto,
+  GmailListResponseDto,
+  GmailDraftDto,
+  MailUploadDto,
+  MailProvider,
+  MailAccountDto,
+  CreateImapAccountDto
+} from "./mail/mail.dto";
 
 export type {
   NoteDto,

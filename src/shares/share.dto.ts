@@ -1,78 +1,84 @@
-export type ShareTargetType = "asset" | "album" | "note" | "note_page" | "cv" | "calendar_event";
-export type ShareVisibility = "link" | "private";
-export type ShareState = "active" | "expired" | "revoked";
+export type ShareTargetType = "note" | "file" | "folder" | "image" | "calendar" | "album";
 
 export interface CreateShareRequestDto {
   targetType: ShareTargetType;
   targetId: string;
-  expiresAt?: string;
-  visibility?: ShareVisibility;
-  allowDownload?: boolean;
-  allowPreview?: boolean;
+  expiresAt?: string | null;
 }
 
 export interface PatchShareRequestDto {
   expiresAt?: string | null;
-  visibility?: ShareVisibility;
-  allowDownload?: boolean;
-  allowPreview?: boolean;
 }
 
-export interface ShareLinkDto {
+export interface ShareDto {
   id: string;
-  ownerUserId: string;
   token: string;
   targetType: ShareTargetType;
   targetId: string;
-  visibility: ShareVisibility;
-  allowDownload: boolean;
-  allowPreview: boolean;
-  publicUrl: string;
-  targetTitle?: string;
-  expiresAt?: string;
-  revokedAt?: string;
+  expiresAt?: string | null;
+  revokedAt?: string | null;
   createdAt?: string;
+}
+
+export interface ShareListItemDto {
+  id: string;
+  token: string;
+  targetType: ShareTargetType;
+  targetId: string;
+  targetName?: string;
+  expiresAt?: string | null;
+  revokedAt?: string | null;
+  createdAt?: string;
+}
+
+export interface ShareFilePayloadDto {
+  name: string;
+  mimeType: string;
+  size: number;
+  downloadUrl: string;
+}
+
+export interface ShareFolderPayloadDto {
+  name: string;
+  items: { id: string; name: string; isFolder: boolean; size?: number }[];
+}
+
+export interface ShareImagePayloadDto {
+  name: string;
+  mimeType: string;
+  size: number;
+  imageUrl: string;
+}
+
+export interface ShareNotePayloadDto {
+  title: string;
+  content: string;
+  contentType?: import("../notes/note.dto").NoteContentType;
   updatedAt?: string;
 }
 
-export interface ShareListResponseDto {
-  items: ShareLinkDto[];
-  page: number;
-  pageSize: number;
-  total: number;
-}
-
-export interface ShareAssetPayloadDto {
-  assetId: string;
-  filename: string;
-  mimeType: string;
-  size: number;
-  previewUrl?: string;
-  downloadUrl?: string;
+export interface ShareCalendarPayloadDto {
+  title: string;
+  description?: string;
+  startAt: string;
+  endAt: string;
+  allDay?: boolean;
+  location?: string;
 }
 
 export interface ShareAlbumPayloadDto {
-  title: string;
-  items: { assetId: string; previewUrl?: string }[];
-  count: number;
-}
-
-export interface ShareNotePagePayloadDto {
-  title: string;
-  icon?: string | null;
-  blocks: { id: string; type: string; order: number; parentBlockId?: string | null; props: Record<string, unknown> }[];
+  name: string;
+  description?: string;
+  images: { id: string; name: string; thumbnailUrl: string; imageUrl: string }[];
 }
 
 export interface ResolveShareResponseDto {
   targetType: ShareTargetType;
-  target?:
-    | ShareAssetPayloadDto
-    | ShareAlbumPayloadDto
-    | ShareNotePagePayloadDto
-    | import("../notes/note.dto").NoteDto
-    | import("../cv/cv.dto").CvDto
-    | import("../calendar/calendar.dto").CalendarEventDto;
-  allowDownload: boolean;
-  allowPreview: boolean;
-  expiresAt?: string;
+  target:
+    | ShareFilePayloadDto
+    | ShareFolderPayloadDto
+    | ShareImagePayloadDto
+    | ShareNotePayloadDto
+    | ShareCalendarPayloadDto
+    | ShareAlbumPayloadDto;
 }
