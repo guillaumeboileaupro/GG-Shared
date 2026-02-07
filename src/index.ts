@@ -47,6 +47,15 @@ export type {
   AddAlbumImagesRequestDto
 } from "./albums/album.dto";
 export type { PhotoDto, CreatePhotoRequestDto, UpdatePhotoRequestDto, PhotoScanResultDto } from "./photos/photo.dto";
+export type {
+  ContactDto,
+  ContactSource,
+  ContactValueDto,
+  CreateContactRequestDto,
+  UpdateContactRequestDto,
+  ContactsGoogleStatusDto,
+  ContactsGoogleSyncDto
+} from "./contacts/contact.dto";
 
 export type {
   ShareTargetType,
@@ -63,7 +72,42 @@ export type {
   ResolveShareResponseDto
 } from "./shares/share.dto";
 
-export type { CvDto, CvExperienceDto, CvSkillDto } from "./cv/cv.dto";
+export type {
+  CvDataSource,
+  CvDto,
+  CvEducationDto,
+  CvExperienceDto,
+  CvLinksDto,
+  CvPublicationDto,
+  CvSectionsVisibilityDto,
+  CvSkillDto,
+  CvSourceSettingsDto,
+  UpdateCvRequestDto
+} from "./cv/cv.dto";
+export type {
+  PublicCvActivityDto,
+  PublicCvContactLinkDto,
+  OrcidPublicProfileResponseDto,
+  OrcidPublicWorkDto,
+  OrcidPublicWorksResponseDto,
+  PublicCvProfileDto,
+  PublicCvSkillGroupDto,
+  PublicCvTimelineEntryDto
+} from "./cv/public-cv.dto";
+export type {
+  FileItem,
+  FileListResponse,
+  MoveFileRequest,
+  UploadResponse,
+  CreateUserFolderRequestDto,
+  DeleteUserFileRequestDto,
+  ListUserFilesResponseDto,
+  MoveUserFileRequestDto,
+  UploadUserFileRequestDto,
+  UserFileItemDto,
+  UserFileMutationResponseDto,
+  UserFileType
+} from "./files/files.dto";
 
 export type {
   CalendarDto,
