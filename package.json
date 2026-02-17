@@ -17,8 +17,11 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "clean": "rm -rf dist",
-    "lint": "tsc -p tsconfig.build.json --noEmit",
-    "format": "echo \"No formatter configured\""
+    "lint": "npm run typecheck",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "format": "node -e \"console.log('Formatting is managed outside this package scripts.')\"",
+    "test": "node -e \"console.log('No tests configured for personal-cloud-shared')\"",
+    "test:cov": "npm run test"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

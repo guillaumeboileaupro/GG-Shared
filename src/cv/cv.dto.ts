@@ -20,6 +20,7 @@ export interface CvLinksDto {
   orcidUrl?: string;
   linkedinUrl?: string;
   researchGateUrl?: string;
+  githubUrl?: string;
   email?: string;
 }
 
@@ -31,6 +32,7 @@ export interface CvExperienceDto {
   startDate?: string;
   endDate?: string;
   description?: string;
+  logoUrl?: string;
   source?: CvDataSource;
   hidden?: boolean;
 }
@@ -40,6 +42,7 @@ export interface CvEducationDto {
   degree: string;
   institution?: string;
   year?: string;
+  logoUrl?: string;
   source?: CvDataSource;
   hidden?: boolean;
 }

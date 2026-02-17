@@ -15,12 +15,12 @@ export interface LoginRequestDto {
 }
 
 export interface RefreshRequestDto {
-  refreshToken: string;
+  refreshToken?: string;
 }
 
 export interface AuthTokenDto {
   accessToken: string;
-  refreshToken: string;
+  refreshToken?: string;
   tokenType: "Bearer";
   expiresInSeconds: number;
 }
@@ -40,12 +40,12 @@ export interface LoginRequestDto {
 }
 
 export interface RefreshRequestDto {
-  refreshToken: string;
+  refreshToken?: string;
 }
 
 export interface AuthTokenDto {
   accessToken: string;
-  refreshToken: string;
+  refreshToken?: string;
   tokenType: "Bearer";
   expiresInSeconds: number;
 }
