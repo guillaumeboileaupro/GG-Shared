@@ -10,6 +10,7 @@ export interface UserDto {
   lastName?: string;
   username?: string;
   bio?: string;
+  mfaEnabled?: boolean;
   lastLoginAt?: string;
   createdAt?: string;
   updatedAt?: string;

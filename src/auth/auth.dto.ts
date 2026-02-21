@@ -12,6 +12,7 @@ export interface RegisterRequestDto {
 export interface LoginRequestDto {
   email: string;
   password: string;
+  otpCode?: string;
 }
 
 export interface RefreshRequestDto {
@@ -37,6 +38,7 @@ export interface MeDto {
 export interface LoginRequestDto {
   email: string;
   password: string;
+  otpCode?: string;
 }
 
 export interface RefreshRequestDto {
