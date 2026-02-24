@@ -13,9 +13,12 @@ export interface PhotoDto {
   height?: number;
   description?: string;
   locationName?: string;
+  locationCity?: string;
+  locationCountry?: string;
   locationLat?: number;
   locationLng?: number;
   locationPlaceId?: string;
+  manualKeywords?: string[];
   isFavorite?: boolean;
   diskId?: string;
   diskLabel?: string;
@@ -33,18 +36,24 @@ export interface CreatePhotoRequestDto {
   height?: number;
   description?: string;
   locationName?: string;
+  locationCity?: string;
+  locationCountry?: string;
   locationLat?: number;
   locationLng?: number;
   locationPlaceId?: string;
+  manualKeywords?: string[];
   isFavorite?: boolean;
 }
 
 export interface UpdatePhotoRequestDto {
   description?: string;
   locationName?: string;
+  locationCity?: string;
+  locationCountry?: string;
   locationLat?: number | null;
   locationLng?: number | null;
   locationPlaceId?: string;
+  manualKeywords?: string[];
   isFavorite?: boolean;
 }
 
