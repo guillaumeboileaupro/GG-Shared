@@ -1,5 +1,11 @@
 export type UserRole = "user" | "admin";
 
+export interface UserPublicProfileLinksDto {
+  github?: string;
+  linkedin?: string;
+  researchGate?: string;
+}
+
 export interface UserDto {
   id: string;
   email: string;
@@ -11,6 +17,7 @@ export interface UserDto {
   username?: string;
   bio?: string;
   mfaEnabled?: boolean;
+  publicProfileLinks?: UserPublicProfileLinksDto;
   lastLoginAt?: string;
   createdAt?: string;
   updatedAt?: string;

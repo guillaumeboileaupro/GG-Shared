@@ -12,7 +12,7 @@ export type {
   MeDto
 } from "./auth/auth.dto";
 
-export type { UserDto, UserRole, UpdateProfileRequestDto } from "./users/user.dto";
+export type { UserDto, UserRole, UpdateProfileRequestDto, UserPublicProfileLinksDto } from "./users/user.dto";
 export type { GroupDto, CreateGroupRequestDto } from "./users/group.dto";
 export type {
   MembershipDto,

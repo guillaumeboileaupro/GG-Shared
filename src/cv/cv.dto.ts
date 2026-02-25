@@ -72,6 +72,7 @@ export interface CvDto {
   slug?: string;
   fullName?: string;
   subtitle?: string;
+  profileImageUrl?: string;
   headline?: string;
   location?: string;
   affiliation?: string;
