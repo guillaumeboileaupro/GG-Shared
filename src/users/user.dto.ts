@@ -1,5 +1,22 @@
 export type UserRole = "user" | "admin";
 
+export interface UserFeatureFlagsDto {
+  drive: boolean;
+  files: boolean;
+  photos: boolean;
+  media: boolean;
+  albums: boolean;
+  shares: boolean;
+  storage: boolean;
+  calendar: boolean;
+  weather: boolean;
+  notes: boolean;
+  mail: boolean;
+  contacts: boolean;
+  cv: boolean;
+  monitoring: boolean;
+}
+
 export interface UserPublicProfileLinksDto {
   github?: string;
   linkedin?: string;
@@ -17,6 +34,7 @@ export interface UserDto {
   username?: string;
   bio?: string;
   mfaEnabled?: boolean;
+  featureFlags?: UserFeatureFlagsDto;
   publicProfileLinks?: UserPublicProfileLinksDto;
   lastLoginAt?: string;
   createdAt?: string;
