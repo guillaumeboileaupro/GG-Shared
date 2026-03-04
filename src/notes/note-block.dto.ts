@@ -1,3 +1,5 @@
+import type { JsonValue } from "../common/json-value";
+
 export type NoteBlockType =
   | "paragraph"
   | "heading1"
@@ -30,19 +32,19 @@ export interface NoteBlockDto {
   type: NoteBlockType;
   order: number;
   parentBlockId?: string | null;
-  props: Record<string, unknown>;
+  props: Record<string, JsonValue>;
 }
 
 export interface CreateNoteBlockRequestDto {
   type: NoteBlockType;
-  props?: Record<string, unknown>;
+  props?: Record<string, JsonValue>;
   order?: number;
   parentBlockId?: string | null;
 }
 
 export interface UpdateNoteBlockRequestDto {
   type?: NoteBlockType;
-  props?: Record<string, unknown>;
+  props?: Record<string, JsonValue>;
   order?: number;
   parentBlockId?: string | null;
 }

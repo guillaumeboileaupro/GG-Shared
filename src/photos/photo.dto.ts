@@ -1,3 +1,5 @@
+import type { JsonValue } from "../common/json-value";
+
 export interface PhotoDto {
   id: string;
   ownerId: string;
@@ -8,7 +10,7 @@ export interface PhotoDto {
   size?: number;
   path?: string;
   takenAt?: string;
-  exif?: Record<string, unknown>;
+  exif?: Record<string, JsonValue>;
   width?: number;
   height?: number;
   description?: string;
@@ -31,7 +33,7 @@ export interface PhotoDto {
 export interface CreatePhotoRequestDto {
   fileId: string;
   takenAt?: string;
-  exif?: Record<string, unknown>;
+  exif?: Record<string, JsonValue>;
   width?: number;
   height?: number;
   description?: string;

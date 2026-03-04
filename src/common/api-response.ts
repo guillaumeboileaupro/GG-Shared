@@ -1,7 +1,9 @@
+import type { JsonValue } from "./json-value";
+
 export interface ApiErrorDto {
   code: string;
   message: string;
-  details?: unknown;
+  details?: JsonValue;
 }
 
 export interface ApiResponseDto<T> {

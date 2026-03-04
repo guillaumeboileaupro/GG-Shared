@@ -1,4 +1,5 @@
 export type { ApiErrorDto, ApiResponseDto } from "./common/api-response";
+export type { JsonPrimitive, JsonValue, JsonObject } from "./common/json-value";
 export type { PaginationQueryDto, PaginatedResponseDto } from "./common/pagination";
 export type { ErrorCode } from "./common/errors";
 export { ERROR_CODES } from "./common/errors";
