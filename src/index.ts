@@ -177,3 +177,10 @@ export type {
   CreatePageFromTemplateRequestDto
 } from "./notes/note-template.dto";
 export type { NotePageRevisionDto } from "./notes/note-page-revision.dto";
+
+export type {
+  VaultEntryDto,
+  VaultEntrySecretDto,
+  CreateVaultEntryRequestDto,
+  UpdateVaultEntryRequestDto
+} from "./vault/vault.dto";

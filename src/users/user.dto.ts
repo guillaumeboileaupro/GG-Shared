@@ -10,6 +10,7 @@ export interface UserFeatureFlagsDto {
   storage: boolean;
   calendar: boolean;
   weather: boolean;
+  passwordManager: boolean;
   notes: boolean;
   mail: boolean;
   contacts: boolean;
