@@ -29,3 +29,18 @@ export interface UpdateVaultEntryRequestDto {
   password?: string;
   notes?: string;
 }
+
+export type VaultPasswordCheckLevel = "weak" | "medium" | "strong" | "very-strong" | "unknown";
+
+export interface VaultPasswordCheckDto {
+  entryId: string;
+  available: boolean;
+  score: number;
+  level: VaultPasswordCheckLevel;
+  reused: number;
+}
+
+export interface VaultPasswordChecksDto {
+  items: VaultPasswordCheckDto[];
+  generatedAt: string;
+}

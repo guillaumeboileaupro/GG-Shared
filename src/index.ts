@@ -182,5 +182,17 @@ export type {
   VaultEntryDto,
   VaultEntrySecretDto,
   CreateVaultEntryRequestDto,
-  UpdateVaultEntryRequestDto
+  UpdateVaultEntryRequestDto,
+  VaultPasswordCheckLevel,
+  VaultPasswordCheckDto,
+  VaultPasswordChecksDto
 } from "./vault/vault.dto";
+export type {
+  VaultwardenProvisionStatus,
+  VaultwardenSyncStatusDto,
+  VaultwardenSyncPrepareDto,
+  VaultwardenSyncPrepareRequestDto,
+  VaultwardenSyncRunRequestDto,
+  VaultwardenSyncPullDto,
+  VaultwardenSyncRunDto
+} from "./vault/vault-sync.dto";
