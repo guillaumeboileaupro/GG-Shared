@@ -20,8 +20,8 @@
     "lint": "npm run typecheck",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "format": "node -e \"console.log('Formatting is managed outside this package scripts.')\"",
-    "test": "node -e \"console.log('No tests configured for personal-cloud-shared')\"",
-    "test:cov": "npm run test"
+    "test": "npm run build && node --test test/*.test.js",
+    "test:cov": "npm run build && node --test --experimental-test-coverage test/*.test.js"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
