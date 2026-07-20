@@ -1,4 +1,4 @@
-# personal-cloud-shared
+# GG-Shared
 
 Shared TypeScript DTOs and types for Personal Cloud services.
 
@@ -13,7 +13,7 @@ This package is mostly type-only. The current test base therefore focuses on:
 ## Install
 
 ```bash
-npm install personal-cloud-shared
+npm install gg-shared
 ```
 
 ## Build
@@ -38,7 +38,7 @@ Notes:
 ## Usage
 
 ```ts
-import { UserDto, LoginRequestDto } from "personal-cloud-shared";
+import { UserDto, LoginRequestDto } from "gg-shared";
 
 const login: LoginRequestDto = {
   email: "user@example.com",

@@ -1,7 +1,7 @@
 {
-  "name": "personal-cloud-shared",
+  "name": "gg-shared",
   "version": "0.2.0",
-  "description": "Shared TypeScript types and DTOs for personal-cloud services",
+  "description": "Shared TypeScript types and DTOs for GG-Project services",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
