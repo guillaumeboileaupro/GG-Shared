@@ -12,6 +12,10 @@ export interface FileItemDto {
   createdAt?: string;
   updatedAt?: string;
   deletedAt?: string;
+  isFolder: boolean;
+  // Legacy aliases kept for wire compatibility: mirror folderId/mimeType.
+  parentId?: string;
+  type?: string;
 }
 
 export type StorageBackendType = "localfs" | "s3" | "webdav";
