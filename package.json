@@ -2,7 +2,7 @@
   "name": "gg-shared",
   "version": "0.2.0",
   "description": "Shared TypeScript types and DTOs for GG-Project services",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
